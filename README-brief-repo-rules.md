@@ -21,7 +21,7 @@ risk, so they no longer get the same review.
 
 | Kind | Touches | Who | Merge |
 |---|---|---|---|
-| Risky | any path in [`docs-public/guard-data/risk-map.txt`](docs-public/guard-data/risk-map.txt) | Owner reviews and merges | Owner merges by hand |
+| Risky | any path in [`.github/guard-data/risk-map.txt`](.github/guard-data/risk-map.txt) | Owner reviews and merges | Owner merges by hand |
 | Routine | anything else | Nobody | `gh pr merge <n> --auto --squash` once `rebuild`, `pages` and `screens` are green |
 
 A PR with even one risky path is risky.
@@ -30,11 +30,10 @@ A PR with even one risky path is risky.
 
 | Path | Why it is risky |
 |---|---|
-| `/.github/` | Workflows run with the repo token. A change here can disable a check or loosen this very rule. `CODEOWNERS` lives here. |
+| `/.github/` | Workflows run with the repo token. A change here can disable a check or loosen this very rule. `CODEOWNERS` and the risk map (`guard-data/risk-map.txt`) live here. |
 | `/tests/` | A looser test passes anything. |
 | `/tools/` | Builds the pages and checks the build. It could hide a mismatch. |
 | `/playwright.config.mjs`, `/playwright.screens.config.mjs` | Test settings, such as the pixel tolerance and timeouts. |
-| `/docs-public/guard-data/` | The risk map itself. Editing it moves the line. |
 | `/README-brief-repo-rules.md` | This brief. It states the rule, so changing it should be seen. |
 
 Not risky, so routine: `src/`, the built `heavy-light-*.html`, `docs-public/*.md`, `README.md`, `art/`,
@@ -44,7 +43,7 @@ Not risky, so routine: `src/`, the built `heavy-light-*.html`, `docs-public/*.md
 
 1. `.github/CODEOWNERS` lists only the risky paths. GitHub asks the code owner only for those. A path
    with no owner needs no review (the ruleset requires 0 approvals beyond code owners).
-2. `docs-public/guard-data/risk-map.txt` is the same list, for people and scripts (the `csc` alias reads
+2. `.github/guard-data/risk-map.txt` is the same list, for people and scripts (the `csc` alias reads
    it). The two files must stay identical.
 3. The ruleset `protect main` is unchanged: three required checks (`rebuild`, `pages`, `screens`),
    squash only, no force push, no delete, branch must be up to date.
@@ -76,7 +75,7 @@ The `protect main` ruleset, repo settings, secrets, and the `screens` / `pages` 
 
 ## Undo
 
-Restore `* @pyfork` in `.github/CODEOWNERS` and delete `docs-public/guard-data/risk-map.txt`. That is the
+Restore `* @pyfork` in `.github/CODEOWNERS` and delete `.github/guard-data/risk-map.txt`. That is the
 old rule exactly.
 
 ## How to reference this

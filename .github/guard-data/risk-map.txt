@@ -1,0 +1,11 @@
+# Risky paths: a PR that touches any of these is risky. The owner reviews and merges it.
+# Any other PR is routine and may auto-merge once rebuild, pages and screens are green:
+#   gh pr merge <n> --auto --squash
+# <DATA|ACCESS|SHARED> <path glob>, one per line. Same paths and order as .github/CODEOWNERS.
+# Every line is SHARED: the repo stores no data and has no sign-in. Why: README-brief-repo-rules.md
+SHARED  .github/**
+SHARED  tests/**
+SHARED  tools/**
+SHARED  playwright.config.mjs
+SHARED  playwright.screens.config.mjs
+SHARED  README-brief-repo-rules.md
