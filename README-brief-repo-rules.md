@@ -36,7 +36,7 @@ A PR with even one risky path is risky.
 | `/playwright.config.mjs`, `/playwright.screens.config.mjs` | Test settings, such as the pixel tolerance and timeouts. |
 | `/README-brief-repo-rules.md` | This brief. It states the rule, so changing it should be seen. |
 
-Not risky, so routine: `src/`, the built `heavy-light-*.html`, `docs-public/*.md`, `README.md`, `art/`,
+Not risky, so routine: `src/`, the built `heavy-light-*.html`, `docs/architecture/`, `README.md`, `art/`,
 `diagrams/`, fonts and icons.
 
 ## How it is enforced
