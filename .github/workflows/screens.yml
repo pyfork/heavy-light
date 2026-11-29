@@ -54,7 +54,7 @@ jobs:
         run: SCREENS_SIDE=head npx playwright test -c playwright.screens.config.mjs --update-snapshots=none
       - name: Shrink the pictures
         if: steps.compare.outcome == 'failure'
-        run: pip install --quiet pillow && python tools/screens_crop.py
+        run: pip install --quiet pillow==13.0.0 && python tools/screens_crop.py
       - name: Before beside after
         if: steps.compare.outcome == 'failure'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
