@@ -49,10 +49,11 @@ The owner reviews risky files only; every other PR merges on three green checks.
 
 ## Rebuild
 
-After editing `src/`, only Pillow is needed:
+After editing `src/`, only Pillow is needed, at the version CI pins:
 
 ```bash
-python tools/build.py
+python3 -m venv .venv && .venv/bin/pip install pillow==13.0.0
+.venv/bin/python tools/build.py
 ```
 
 To retrace the drawings from the photos (needs `opencv-contrib-python-headless`, `numpy`, `pillow`):
