@@ -66,7 +66,7 @@ test('quiz shows the result after the last answer', async ({ page: tab }) => {
   await tab.goto('/heavy-light-blog.html', { waitUntil: 'load' });
   const box = tab.locator('[data-quiz="blog"]'), end = box.locator('.quiz-end');
   const Q = JSON.parse(await box.locator('script[type="application/json"]').textContent());
-  await expect(box.locator('[data-total]')).toHaveText('4 questions');
+  await expect(box.locator('[data-progress]')).toHaveText('0 of 4');
   await expect(end).toBeHidden();
   for (const [i, q] of Q.entries()) {
     const pick = i === 0 ? (q.a + 1) % q.o.length : q.a; // miss question 1 only
@@ -78,12 +78,14 @@ test('quiz shows the result after the last answer', async ({ page: tab }) => {
       await expect(card.locator('button.o:disabled')).toHaveCount(q.o.length);
       await expect(card.locator('.why')).toBeFocused();
       await expect(end.locator('.l')).toHaveText('1 of 4 answered');
+      await expect(box.locator('[data-progress]')).toHaveText('1 of 4'); // progress counts the answer, not whether it was right
     }
   }
   await expect(end).toBeFocused();
   await expect(end.locator('.l')).toHaveText('Your result');
   await expect(end.locator('.n')).toHaveText('3 of 4 right');
   await expect(end.locator('.m')).toHaveText('You missed question 1.');
+  await expect(box.locator('[data-progress]')).toHaveText('4 of 4');
   const { violations } = await new AxeBuilder({ page: tab }).include('[data-quiz="blog"]').analyze();
   expect(violations.filter(v => v.impact === 'serious' || v.impact === 'critical').map(v => v.id), 'accessibility when finished').toEqual([]);
   await end.locator('[data-reset]').click();

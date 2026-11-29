@@ -953,8 +953,11 @@ code { font-family: var(--mono); font-size: 0.86em; padding: 1px 5px; background
 .quiz-top { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; margin-bottom: var(--s5); }
 .score { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; min-width: 0; }
 .chips-l { align-self: center; }
+.score .bar { position: relative; width: 120px; height: 6px; background: var(--panel-2); overflow: hidden; }
+@media (max-width: 760px) { .score .bar { width: 72px; } }
+.score b { font-size: var(--fs-s); line-height: 21px; font-weight: var(--w-heavy); font-variant-numeric: tabular-nums; }
 .score > span:first-child, .chips-l { font-size: var(--fs-xs); font-weight: var(--w-label); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
-.pl-bar i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--act); transition: width var(--t-base) var(--ease-out); }
+.score .bar i, .pl-bar i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--act); transition: width var(--t-base) var(--ease-out); }
 .quiz { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: var(--s5); align-items: start; }
 .q { display: grid; gap: var(--s4); padding: var(--s5); background: var(--panel); }
 .qh { display: flex; justify-content: space-between; align-items: center; gap: 12px; color: var(--muted); font-size: var(--fs-xs); font-weight: var(--w-heavy); font-variant-numeric: tabular-nums; }

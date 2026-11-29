@@ -292,7 +292,7 @@
     let ans = {}; try { ans = JSON.parse(store.get(key) || '{}'); } catch (e) { ans = {}; }
     const topics = [...new Set(Q.map(q => q.topic))];
     let only = 'all';
-    const list = $('.quiz', host), total = $('[data-total]', host), end = $('.quiz-end', host), chips = $('.chips', host);
+    const list = $('.quiz', host), prog = $('[data-progress]', host), bar = $('[data-bar]', host), end = $('.quiz-end', host), chips = $('.chips', host);
     const [endL, endN, endM] = $$('.quiz-end p', host);
     if (chips && topics.length > 1) {
       chips.innerHTML = '<span class="chips-l" aria-hidden="true">Show:</span>' + ['all', ...topics].map(t => `<button type="button" aria-pressed="${t === 'all'}" data-t="${esc(t)}">${t === 'all' ? 'All' : esc(t)}</button>`).join('');
@@ -318,7 +318,8 @@
       }).join('');
       const answered = shown.filter(q => ans[q.i] != null), missed = answered.filter(q => ans[q.i] !== q.a).map(q => q.i + 1);
       const finished = shown.length > 0 && answered.length === shown.length;
-      total.textContent = `${shown.length} question${shown.length === 1 ? '' : 's'}`;
+      prog.textContent = `${answered.length} of ${shown.length}`; // the bar is labelled Progress: it counts answers, never right ones
+      bar.style.width = (shown.length ? answered.length / shown.length * 100 : 0) + '%';
       end.hidden = answered.length === 0;
       endL.textContent = finished ? 'Your result' : `${answered.length} of ${shown.length} answered`;
       endN.textContent = finished ? `${shown.length - missed.length} of ${shown.length} right` : '';
