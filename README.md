@@ -2,7 +2,7 @@
 
 A design system of thin words next to heavy ones: square grey panels, one green for action, orange ticks, mint labels, a yellow sticker for good news, and pictures made of one continuous line, traced from photographs, that draw themselves as you scroll.
 
-Full spec: [docs-public/heavy-light-design-system.md](docs-public/heavy-light-design-system.md).
+Full spec: [docs/architecture/heavy-light-design-system.md](docs/architecture/heavy-light-design-system.md).
 
 | Open | What |
 |---|---|

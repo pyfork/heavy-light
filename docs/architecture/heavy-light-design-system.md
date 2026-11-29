@@ -33,7 +33,7 @@ Thin words next to heavy ones, square grey panels, one green for action, orange 
 | `heavy-light-landing.html` | Landing page template (made-up layover city pass "Halfway") |
 | `heavy-light-form.html` | Form template: two-step checkout, every field state, an image pair |
 | `heavy-light-blog.html` | Blog template: filterable index, long article with a contents rail whose spine draws as you read |
-| `docs-public/heavy-light-design-system.md` | This spec |
+| `docs/architecture/heavy-light-design-system.md` | This spec |
 
 Every page is one self-contained HTML file: system fonts, inlined Heroicons, photos as WebP data, no network calls. Open any of them straight from the folder.
 
