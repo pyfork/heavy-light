@@ -1,4 +1,6 @@
-docs/
+docs/*
+!docs/adr/
+!docs/architecture/
 art/_trace/
 __pycache__/
 .venv/

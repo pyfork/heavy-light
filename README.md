@@ -2,7 +2,7 @@
 
 A design system of thin words next to heavy ones: square grey panels, one green for action, orange ticks, mint labels, a yellow sticker for good news, and pictures made of one continuous line, traced from photographs, that draw themselves as you scroll.
 
-Full spec: [docs-public/heavy-light-design-system.md](docs-public/heavy-light-design-system.md).
+Full spec: [docs/architecture/heavy-light-design-system.md](docs/architecture/heavy-light-design-system.md).
 
 | Open | What |
 |---|---|
@@ -49,10 +49,11 @@ The owner reviews risky files only; every other PR merges on three green checks.
 
 ## Rebuild
 
-After editing `src/`, only Pillow is needed:
+After editing `src/`, only Pillow is needed, at the version CI pins:
 
 ```bash
-python tools/build.py
+python3 -m venv .venv && .venv/bin/pip install pillow==13.0.0
+.venv/bin/python tools/build.py
 ```
 
 To retrace the drawings from the photos (needs `opencv-contrib-python-headless`, `numpy`, `pillow`):
