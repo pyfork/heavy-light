@@ -2,7 +2,7 @@
 
 A design system of thin words next to heavy ones: square grey panels, one green for action, orange ticks, mint labels, a yellow sticker for good news, and pictures made of one continuous line, traced from photographs, that draw themselves as you scroll.
 
-Full spec: [docs-public/heavy-light-design-system.md](docs-public/heavy-light-design-system.md).
+Full spec: [docs/architecture/heavy-light-design-system.md](docs/architecture/heavy-light-design-system.md).
 
 | Open | What |
 |---|---|
@@ -42,6 +42,10 @@ npx playwright test
 ```
 
 When a PR changes the look on purpose, the owner checks `screens-diff` and adds the `looks-ok` label. The check runs again and passes. A label added by anyone else doesn't count.
+
+## Who reviews what
+
+The owner reviews risky files only; every other PR merges on three green checks. See [README-brief-repo-rules.md](README-brief-repo-rules.md) for the rule, why, and what it costs.
 
 ## Rebuild
 
